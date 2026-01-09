@@ -11,7 +11,7 @@ useEffect(()=>{
             let data = await response.json();
             setCountries(data)
         } catch (error) {
-            console.error("error ",error)
+            console.error("Error fetching data: ", error);
         }
     };
     fetchCountries();
@@ -23,7 +23,7 @@ useEffect(()=>{
     {countries.map((country)=>{
         return(        
         <div className="card" key={country.abbr}>
-            <img src= {country.flag} alt=""
+            <img src= {country.flag} alt="alt={`Flag of ${country.name}`}"
             className="flag"
             />
             <p>{country.name}</p>
